@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jordan Kearney-Gibbs | IT Support, Networking &amp; Home Lab | Houston, TX</title>
+<meta name="claude:search" content="Personal portfolio of Jordan Kearney-Gibbs, an IT support and networking professional in Houston, Texas. Visitors type commands in a terminal-style page to see services, home lab projects, certifications and contact info, or switch to a normal page view. Has dark and light themes. Also a developer terminal site or IT portfolio.">
+<meta name="description" content="Jordan Kearney-Gibbs: IT support, networking and self-hosted tech in Houston, TX. CompTIA A+, Network+, Security+ and ITIL 4 Foundation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jordankg.com/">
+<meta property="og:title" content="Jordan Kearney-Gibbs | IT Support, Networking & Home Lab">
+<meta property="og:description" content="A terminal-style portfolio: type a command to see my services, home lab projects and certifications.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- After hosting, add: <meta property="og:image" content="https://jordankg.com/preview.png"> (1200x627 image, absolute URL) -->
+<style>
+:root{--bg:#f1f4f6;--panel:#fff;--ink:#14212b;--dim:#566673;--accent:#00748f;--ok:#0a7a4b;--line:#d3dce2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1318;--panel:#111c23;--ink:#d9e6ee;--dim:#8aa0ad;--accent:#2fd3f5;--ok:#6fe3a0;--line:#22333d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1318;--panel:#111c23;--ink:#d9e6ee;--dim:#8aa0ad;--accent:#2fd3f5;--ok:#6fe3a0;--line:#22333d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.win{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.bar b{color:var(--ok);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#term{padding:14px}
+#out{min-height:40vh;max-height:62vh;overflow-y:auto;overflow-wrap:anywhere}
+.l{white-space:pre-wrap;margin:0}
+.dim{color:var(--dim)}.acc{color:var(--accent)}.ok{color:var(--ok)}
+.echo::before{content:"$ ";color:var(--ok)}
+#out a,#plain a{color:var(--accent)}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.row label{color:var(--ok)}
+#in{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:inherit;padding:4px 0;caret-color:var(--accent)}
+#in:focus{outline:none}
+.row:focus-within{box-shadow:0 1px 0 var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+#plain{display:none}
+.plain #term,.plain .chips{display:none}.plain #plain{display:block}
+#plain{padding:8px 24px 28px}
+#plain h1{font-size:1.6rem;margin:16px 0 4px}
+#plain h2{font-size:1.05rem;margin:28px 0 8px;color:var(--accent)}
+#plain p{max-width:68ch;margin:6px 0}
+#plain dt{font-weight:600;margin-top:10px}#plain dd{margin:0 0 0 0;color:var(--dim);max-width:68ch}
+#plain ul{padding-left:20px;margin:6px 0}#plain li{margin:4px 0;max-width:68ch}
+.tag{color:var(--dim);font-size:.9em}
+@media (max-width:520px){body{font-size:14px}.wrap{padding:10px}#plain{padding:4px 14px 24px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="win">
+    <div class="bar"><b id="title">jkg@houston:~$</b><button id="toggle" type="button">Normal view</button></div>
+    <div id="term">
+      <div id="out" role="log" aria-live="polite" tabindex="0" aria-label="Terminal output"></div>
+      <div class="row"><label for="in">$</label><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type a command, e.g. help"></div>
+    </div>
+    <div class="chips" id="chips" aria-label="Quick commands"></div>
+    <div id="plain"></div>
+  </div>
+</div>
+<script>
+// Fill these in, then redeploy. Empty values are hidden.
+const CONFIG={email:"",linkedin:"",github:""};
+const D={
+ name:"Jordan Kearney-Gibbs",
+ tag:"IT support, networking and self-hosted tech in Houston, TX.",
+ mission:"Empowering excellence, one opportunity at a time.",
+ about:["I’m a marketing graduate (BBA, Sam Houston State University, 2023) who moved into IT. I study networking and cybersecurity, run a home lab on mini PCs, and work in operations at Amazon, where I’m the go-to person for equipment issues.","I like building things I can explain: what I set up, why, and what broke along the way."],
+ certs:["CompTIA A+","CompTIA Network+","CompTIA Security+","ITIL 4 Foundation"],
+ experience:[["Operations Associate, Amazon","2023 to present","Go-to person for equipment problems, including touchscreens and networked Zebra thermal printers."]],
+ services:[["Network setup","Install and configure home or small-office networks: routers, Wi-Fi and basic security settings."],["Computer cleaning","Clean the inside and outside of a computer to keep it cool and quiet."],["Computer upgrades","Upgrade RAM, storage, fans or CPU."],["Network monitoring","Find the cause of outages, slowdowns and bottlenecks."],["Self-hosted cloud setup","A private cloud for your files and media, so your data stays yours."]],
+ projects:[["Mini-PC home lab","Proxmox host running VMs and self-hosted services.","Proxmox, Docker, Pi-hole, Tailscale, Nextcloud, Jellyfin",""],["Active Directory and Group Policy lab","Practice domain environment built in VirtualBox.","VirtualBox, Active Directory, Group Policy",""],["Network segmentation","VLANs and firewall rules to separate devices on the home network.","VLANs, firewalls",""],["Local AI","Language models running locally on mini PCs.","Ollama",""]]
+};
+const $=s=>document.querySelector(s),out=$("#out"),inp=$("#in");
+function add(t,c){const d=document.createElement("div");d.className="l "+(c||"");d.textContent=t;out.appendChild(d);return d}
+function link(label,href){const a=document.createElement("a");a.textContent=label;a.href=href;a.target="_blank";a.rel="noopener";return a}
+function contactItems(){const r=[];if(CONFIG.email)r.push(["email",CONFIG.email,"mailto:"+CONFIG.email]);if(CONFIG.linkedin)r.push(["linkedin",CONFIG.linkedin,CONFIG.linkedin]);if(CONFIG.github)r.push(["github",CONFIG.github,CONFIG.github]);return r}
+const C={
+ help(){add("Commands:","dim");[["about","who I am"],["services","what I can set up for you"],["projects","home lab and practice builds"],["certs","certifications"],["experience","work history"],["contact","how to reach me"],["normal","switch to the normal page"],["clear","clear the screen"]].forEach(([a,b])=>add("  "+a.padEnd(11)+b))},
+ about(){D.about.forEach(p=>{add(p);add("")});add(D.mission,"acc")},
+ whoami(){add(D.name+" | "+D.tag)},
+ services(){D.services.forEach(([a,b])=>{add(a,"acc");add("  "+b,"dim")})},
+ projects(){D.projects.forEach(([a,b,t,u])=>{const d=add(a,"acc");add("  "+b);add("  "+t,"dim");if(u){const e=add("  ");e.appendChild(link("Read the write-up",u))}})},
+ certs(){D.certs.forEach(c=>add("[x] "+c,"ok"))},
+ experience(){D.experience.forEach(([a,b,c])=>{add(a,"acc");add("  "+b,"dim");add("  "+c)})},
+ contact(){const c=contactItems();if(!c.length){add("Contact details are not set yet. Add them in the CONFIG block at the top of the script.","dim");return}c.forEach(([k,v,h])=>{const d=add(k.padEnd(10));d.appendChild(link(v,h))})},
+ normal(){setView(true)},
+ clear(){out.textContent=""}
+};
+C.ls=C.help;C.cert=C.certs;C.project=C.projects;C.service=C.services;
+const hist=[];let hi=0;
+function run(raw){const cmd=raw.trim().toLowerCase();if(!cmd)return;const e=add(raw.trim(),"echo");hist.push(raw);hi=hist.length;
+ if(C[cmd])C[cmd]();else add("command not found: "+cmd+". Type help for the list.","dim");
+ if(cmd!=="clear")add("");out.scrollTop=out.scrollHeight}
+inp.addEventListener("keydown",e=>{if(e.key==="Enter"){run(inp.value);inp.value=""}
+ else if(e.key==="ArrowUp"&&hist.length){hi=Math.max(0,hi-1);inp.value=hist[hi];e.preventDefault()}
+ else if(e.key==="ArrowDown"&&hist.length){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||"";e.preventDefault()}});
+out.addEventListener("click",()=>{if(!getSelection().toString()&&matchMedia("(pointer:fine)").matches)inp.focus()});
+const chips=$("#chips");["about","services","projects","certs","experience","contact","help","clear"].forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=()=>run(c);chips.appendChild(b)});
+// Normal view, built from the same data
+function h(t,txt,cls){const e=document.createElement(t);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
+function buildPlain(){const p=$("#plain");p.textContent="";
+ p.append(h("h1",D.name),h("p",D.tag),h("p",D.mission,"tag"));
+ const sec=(t,...n)=>{p.append(h("h2",t),...n)};
+ sec("About",...D.about.map(x=>h("p",x)));
+ const sv=h("dl");D.services.forEach(([a,b])=>sv.append(h("dt",a),h("dd",b)));sec("Services",sv);
+ const pr=h("ul");D.projects.forEach(([a,b,t,u])=>{const li=h("li");li.append(h("strong",a),document.createTextNode(": "+b+" "),h("span","("+t+")","tag"));if(u){li.append(document.createTextNode(" "),link("Write-up",u))}pr.append(li)});sec("Projects",pr);
+ const ce=h("ul");D.certs.forEach(c=>ce.append(h("li",c)));sec("Certifications",ce);
+ const ex=h("ul");D.experience.forEach(([a,b,c])=>ex.append(h("li",a+" ("+b+"): "+c)));sec("Experience",ex);
+ const ct=contactItems(),cu=h("ul");ct.forEach(([k,v,hr])=>{const li=h("li",k+": ");li.append(link(v,hr));cu.append(li)});
+ sec("Contact",ct.length?cu:h("p","Contact details are not set yet. Add them in the CONFIG block at the top of the script.","tag"))}
+function setView(plain,skipHash){const a=$("#app");a.classList.toggle("plain",plain);$("#toggle").textContent=plain?"Terminal view":"Normal view";$("#title").textContent=plain?D.name:"jkg@houston:~$";
+ if(!skipHash)history.replaceState(null,"",plain?"#normal":location.pathname+location.search);
+ if(!plain&&matchMedia("(pointer:fine)").matches)inp.focus()}
+$("#toggle").onclick=()=>setView(!$("#app").classList.contains("plain"));
+addEventListener("hashchange",()=>setView(location.hash==="#normal",true));
+buildPlain();
+add(D.name,"acc");add(D.tag);add("Type help, or tap a command below.","dim");add("");
+setView(location.hash==="#normal",true);
+</script>
+</body>
+</html>
