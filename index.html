@@ -102,7 +102,7 @@ inp.addEventListener("keydown",e=>{if(e.key==="Enter"){run(inp.value);inp.value=
  else if(e.key==="ArrowUp"&&hist.length){hi=Math.max(0,hi-1);inp.value=hist[hi];e.preventDefault()}
  else if(e.key==="ArrowDown"&&hist.length){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||"";e.preventDefault()}});
 out.addEventListener("click",()=>{if(!getSelection().toString()&&matchMedia("(pointer:fine)").matches)inp.focus()});
-const chips=$("#chips");["about","services","projects","certs","experience","contact","help","clear"].forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=()=>run(c);chips.appendChild(b)});
+const chips=$("#chips");["about","services","projects","certs","experience","contact","help","clear","funfacts"].forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=()=>run(c);chips.appendChild(b)});
 // Normal view, built from the same data
 function h(t,txt,cls){const e=document.createElement(t);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
 function buildPlain(){const p=$("#plain");p.textContent="";
