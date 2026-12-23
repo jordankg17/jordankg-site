@@ -93,7 +93,7 @@ const C={
  normal(){setView(true)},
  clear(){out.textContent=""}
 };
-C.ls=C.help;C.cert=C.certs;C.project=C.projects;C.service=C.services;
+C.ls=C.help;C.cert=C.certs;C.project=C.projects;C.service=C.services;C.funfacts=C.funfacts;
 const hist=[];let hi=0;
 function run(raw){const cmd=raw.trim().toLowerCase();if(!cmd)return;const e=add(raw.trim(),"echo");hist.push(raw);hi=hist.length;
  if(C[cmd])C[cmd]();else add("command not found: "+cmd+". Type help for the list.","dim");
