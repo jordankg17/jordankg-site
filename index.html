@@ -82,7 +82,7 @@ function add(t,c){const d=document.createElement("div");d.className="l "+(c||"")
 function link(label,href){const a=document.createElement("a");a.textContent=label;a.href=href;a.target="_blank";a.rel="noopener";return a}
 function contactItems(){const r=[];if(CONFIG.email)r.push(["email",CONFIG.email,"mailto:"+CONFIG.email]);if(CONFIG.linkedin)r.push(["linkedin",CONFIG.linkedin,CONFIG.linkedin]);if(CONFIG.github)r.push(["github",CONFIG.github,CONFIG.github]);return r}
 const C={
- help(){add("Commands:","dim");[["about","who I am"],["services","what I can set up for you"],["projects","home lab and practice builds"],["certs","certifications"],["experience","work history"],["contact","how to reach me"],["normal","switch to the normal page"],["clear","clear the screen"]].forEach(([a,b])=>add("  "+a.padEnd(11)+b))},
+ help(){add("Commands:","dim");[["about","who I am"],["services","what I can set up for you"],["projects","home lab and practice builds"],["certs","certifications"],["experience","work history"],["contact","how to reach me"],["funfacts","a few things about me"],["normal","switch to the normal page"],["clear","clear the screen"]].forEach(([a,b])=>add("  "+a.padEnd(11)+b))},
  about(){D.about.forEach(p=>{add(p);add("")});add(D.mission,"acc")},
  whoami(){add(D.name+" | "+D.tag)},
  services(){D.services.forEach(([a,b])=>{add(a,"acc");add("  "+b,"dim")})},
@@ -94,7 +94,7 @@ const C={
  funfacts(){D.funfacts.forEach(f=>add(f))},
  clear(){out.textContent=""}
 };
-C.ls=C.help;C.cert=C.certs;C.project=C.projects;C.service=C.services;C.funfacts=C.funfacts;
+C.ls=C.help;C.cert=C.certs;C.project=C.projects;C.service=C.services;
 const hist=[];let hi=0;
 function run(raw){const cmd=raw.trim().toLowerCase();if(!cmd)return;const e=add(raw.trim(),"echo");hist.push(raw);hi=hist.length;
  if(C[cmd])C[cmd]();else add("command not found: "+cmd+". Type help for the list.","dim");
