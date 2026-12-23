@@ -91,6 +91,7 @@ const C={
  experience(){D.experience.forEach(([a,b,c])=>{add(a,"acc");add("  "+b,"dim");add("  "+c)})},
  contact(){const c=contactItems();if(!c.length){add("Contact details are not set yet. Add them in the CONFIG block at the top of the script.","dim");return}c.forEach(([k,v,h])=>{const d=add(k.padEnd(10));d.appendChild(link(v,h))})},
  normal(){setView(true)},
+funfacts()
  clear(){out.textContent=""}
 };
 C.ls=C.help;C.cert=C.certs;C.project=C.projects;C.service=C.services;C.funfacts=C.funfacts;
