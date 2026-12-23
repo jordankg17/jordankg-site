@@ -114,7 +114,7 @@ function buildPlain(){const p=$("#plain");p.textContent="";
  const pr=h("ul");D.projects.forEach(([a,b,t,u])=>{const li=h("li");li.append(h("strong",a),document.createTextNode(": "+b+" "),h("span","("+t+")","tag"));if(u){li.append(document.createTextNode(" "),link("Write-up",u))}pr.append(li)});sec("Projects",pr);
  const ce=h("ul");D.certs.forEach(c=>ce.append(h("li",c)));sec("Certifications",ce);
  const ex=h("ul");D.experience.forEach(([a,b,c])=>ex.append(h("li",a+" ("+b+"): "+c)));sec("Experience",ex);
- const ct=contactItems(),cu=h("ul");ct.forEach(([k,v,hr])=>{const li=h("li",k+": ");li.append(link(v,hr));cu.append(li)});
+ const ff=h("ul");D.funfacts.forEach(f=>ff.append(h("li",f)));sec("Fun facts",ff); const ct=contactItems(),cu=h("ul");ct.forEach(([k,v,hr])=>{const li=h("li",k+": ");li.append(link(v,hr));cu.append(li)});
  sec("Contact",ct.length?cu:h("p","Contact details are not set yet. Add them in the CONFIG block at the top of the script.","tag"))}
 function setView(plain,skipHash){const a=$("#app");a.classList.toggle("plain",plain);$("#toggle").textContent=plain?"Terminal view":"Normal view";$("#title").textContent=plain?D.name:"jkg@houston:~$";
  if(!skipHash)history.replaceState(null,"",plain?"#normal":location.pathname+location.search);
